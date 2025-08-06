@@ -18,7 +18,7 @@ public class LoanApplication {
     private Long id;
 
     @NotBlank
-    @Size(max = 99)
+    @Size(max = 100)
     private String fullName;
 
     @NotBlank
