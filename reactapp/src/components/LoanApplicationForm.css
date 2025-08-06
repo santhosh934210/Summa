@@ -1,0 +1,2 @@
+.form-container { /* use global style in App.css */ }
+/* Empty as App.css handles form layout and errors. Imported only for build satisfy. */
