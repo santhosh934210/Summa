@@ -15,6 +15,25 @@ public class LoanApplicationService {
     @Autowired
     private LoanApplicationRepository repo;
 
+//     public List<LoanApplication> getApplicationsByStatus(String status) {
+//     return repo.findByStatusIgnoreCase(status);
+// }
+// public List<LoanApplication> getApplicationsByStatus(String status) {
+//     if (status == null || status.equalsIgnoreCase("All")) {
+//         return repo.findAll();
+//     }
+//     return repo.findByStatusIgnoreCase(status);
+// }
+
+public List<LoanApplication> getAllApplications(String status) {
+    if (status == null) {
+        return repo.findAll();
+    }
+    return repo.findByStatus(status);
+}
+
+
+
     public LoanApplication createApplication(LoanApplication application) {
         if (application.getLoanAmount() < 1000 || application.getLoanAmount() > 50000) {
             throw new ValidationException("Loan amount must be between $1,000 and $50,000");
@@ -22,9 +41,9 @@ public class LoanApplicationService {
         return repo.save(application);
     }
 
-    public List<LoanApplication> getAllApplications(String status) {
-        return (status == null) ? repo.findAll() : repo.findByStatus(status);
-    }
+    // public List<LoanApplication> getAllApplications(String status) {
+    //     return (status == null) ? repo.findAll() : repo.findByStatus(status);
+    // }
 
     public LoanApplication getApplicationById(Long id) {
         return repo.findById(id)

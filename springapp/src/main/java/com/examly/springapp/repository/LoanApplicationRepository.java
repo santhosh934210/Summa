@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface LoanApplicationRepository extends JpaRepository<LoanApplication, Long> {
     List<LoanApplication> findByStatus(String status);
+    List<LoanApplication> findByStatusIgnoreCase(String status);
+
 }

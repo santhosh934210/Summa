@@ -41,7 +41,7 @@ public class LoanApplication {
     @NotBlank
     private String employmentStatus;
 
-    @NotNull
+    // @NotNull
     private Integer termMonths;
 
     @Column(nullable = false)
@@ -68,4 +68,5 @@ public class LoanApplication {
     protected void onUpdate() {
         this.updatedAt = LocalDateTime.now();
     }
+    
 }

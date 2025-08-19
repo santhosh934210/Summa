@@ -11,17 +11,33 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/applications")
+@CrossOrigin(origins = "https://8081-cafbcaabaefcbeeabfbdbceedcacadcfcfbbec.premiumproject.examly.io")
+// @CrossOrigin(origins = "http://localhost:5173")
 public class LoanApplicationController {
 
     @Autowired
     private LoanApplicationService service;
 
-    @GetMapping
-    public ResponseEntity<List<LoanApplication>> getAllApplications(
-            @RequestParam(value = "status", required = false) String status) {
-        return ResponseEntity.ok(service.getAllApplications(status));
-    }
+//     @GetMapping
+//     public List<LoanApplication> getApplications(@RequestParam(required = false) String status) {
+//     if (status != null) {
+//         return service.getApplicationsByStatus(status);
+//     }
+//     return service.getAllApplications(status);
+// }
 
+
+    // @GetMapping
+    // public ResponseEntity<List<LoanApplication>> getAllApplications(
+    //         @RequestParam(value = "status", required = false) String status) {
+    //     return ResponseEntity.ok(service.getApplicationsByStatus(status));
+    // }
+    @GetMapping
+public List<LoanApplication> getApplications(@RequestParam(required = false) String status) {
+    return service.getAllApplications(status);
+}
+
+   
     @PostMapping
     public ResponseEntity<LoanApplication> createApplication(@Valid @RequestBody LoanApplication application) {
         return ResponseEntity.status(201).body(service.createApplication(application));
